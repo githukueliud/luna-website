@@ -3,197 +3,386 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Luna — Privacy-First Period &amp; Cycle Tracker</title>
-  <meta name="description" content="Luna is a privacy-first menstrual cycle tracker with adaptive predictions, BBT ovulation detection, clinical PDF reports, and consent-first partner sync." />
+  <title>Luna — Privacy-First Period, Ovulation &amp; BBT Cycle Tracker</title>
+  <meta name="description" content="Track menstrual cycles, BBT thermal shifts, symptoms, and fertility windows with total privacy. Guest Mode by default, salted PIN lock, clinical PDF reports, and consent-first Partner Sync." />
+  <meta property="og:title" content="Luna — Privacy-First Period &amp; Cycle Tracker" />
+  <meta property="og:description" content="Adaptive cycle &amp; BBT predictions, on-device clinical PDF reports, and consent-first partner sync. Zero ads, zero data brokers." />
+  <meta property="og:url" content="https://lunaapplication.com/" />
+  <meta property="og:type" content="website" />
   <link rel="canonical" href="https://lunaapplication.com/" />
-  <style>
-    :root {
-      --bg: #fff9fb;
-      --surface: #ffffff;
-      --primary: #c25b8a;
-      --primary-dark: #9e3f6b;
-      --accent: #7b6fa0;
-      --text: #1f1a24;
-      --muted: #5d5366;
-      --border: #efe3ea;
-    }
-    * { box-sizing: border-box; margin: 0; padding: 0; }
-    body {
-      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, sans-serif;
-      background: radial-gradient(circle at top right, #fdeaf2 0%, var(--bg) 45%, #f5f2fc 100%);
-      color: var(--text);
-      line-height: 1.6;
-    }
-    header {
-      max-width: 1080px;
-      margin: 0 auto;
-      padding: 24px 20px;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-    }
-    .brand {
-      font-size: 1.4rem;
-      font-weight: 800;
-      letter-spacing: 0.04em;
-      color: var(--primary);
-      text-decoration: none;
-    }
-    nav a {
-      color: var(--muted);
-      text-decoration: none;
-      margin-left: 22px;
-      font-weight: 600;
-      font-size: 0.95rem;
-    }
-    nav a:hover { color: var(--primary); }
-    .hero {
-      max-width: 920px;
-      margin: 48px auto 64px;
-      padding: 0 20px;
-      text-align: center;
-    }
-    .badge {
-      display: inline-block;
-      background: rgba(194, 91, 138, 0.12);
-      color: var(--primary-dark);
-      padding: 6px 14px;
-      border-radius: 999px;
-      font-size: 0.85rem;
-      font-weight: 700;
-      margin-bottom: 18px;
-    }
-    h1 {
-      font-size: clamp(2.2rem, 5vw, 3.4rem);
-      line-height: 1.15;
-      font-weight: 900;
-      margin-bottom: 18px;
-    }
-    .hero p {
-      font-size: 1.15rem;
-      color: var(--muted);
-      max-width: 680px;
-      margin: 0 auto 30px;
-    }
-    .cta-row {
-      display: flex;
-      gap: 14px;
-      justify-content: center;
-      flex-wrap: wrap;
-    }
-    .btn {
-      display: inline-block;
-      padding: 14px 26px;
-      border-radius: 14px;
-      font-weight: 700;
-      text-decoration: none;
-      transition: transform 0.15s ease, opacity 0.15s ease;
-    }
-    .btn-primary {
-      background: var(--primary);
-      color: #fff;
-    }
-    .btn-primary:hover { background: var(--primary-dark); transform: translateY(-1px); }
-    .btn-outline {
-      background: var(--surface);
-      color: var(--text);
-      border: 1px solid var(--border);
-    }
-    .btn-outline:hover { border-color: var(--primary); color: var(--primary); }
-    .grid {
-      max-width: 1080px;
-      margin: 0 auto 72px;
-      padding: 0 20px;
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
-      gap: 20px;
-    }
-    .card {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: 20px;
-      padding: 24px;
-      box-shadow: 0 8px 24px rgba(123, 111, 160, 0.06);
-    }
-    .card h3 {
-      font-size: 1.12rem;
-      color: var(--primary-dark);
-      margin-bottom: 8px;
-    }
-    .card p { color: var(--muted); font-size: 0.96rem; }
-    footer {
-      border-top: 1px solid var(--border);
-      padding: 32px 20px;
-      text-align: center;
-      color: var(--muted);
-      font-size: 0.9rem;
-    }
-    footer a { color: var(--primary-dark); text-decoration: none; margin: 0 10px; font-weight: 600; }
-    footer a:hover { text-decoration: underline; }
-    .disclaimer {
-      max-width: 720px;
-      margin: 14px auto 0;
-      font-size: 0.82rem;
-      color: #7c7187;
-    }
-  </style>
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700;9..144,800&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/styles.css" />
 </head>
-<body>
-  <header>
-    <a class="brand" href="/">Luna</a>
-    <nav>
-      <a href="/privacy/">Privacy Policy</a>
-      <a href="/terms/">Terms</a>
-      <a href="/delete-account/">Data Deletion</a>
-    </nav>
+<body class="backdrop">
+  <header class="site-header">
+    <div class="header-inner">
+      <a class="brand" href="/">
+        <span class="brand-mark" aria-hidden="true">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none"><path d="M15.5 4.5a8.5 8.5 0 1 0 5.4 15.1A7.4 7.4 0 0 1 15.5 4.5Z" fill="#fff"/></svg>
+        </span>
+        Luna
+      </a>
+      <nav class="nav-links">
+        <a href="#features">Features</a>
+        <a href="#estimator">Cycle Estimator</a>
+        <a href="#privacy">Privacy</a>
+        <a href="/support/">Support</a>
+        <a class="nav-cta" href="https://play.google.com/store/apps/details?id=com.aistudio.luna.qkvyzm" target="_blank" rel="noopener">Get on Google Play</a>
+      </nav>
+    </div>
   </header>
 
   <main>
+    <!-- Hero -->
     <section class="hero">
-      <span class="badge">Privacy-First Cycle Intelligence</span>
-      <h1>Know your cycle.<br />Keep your data yours.</h1>
-      <p>
-        Luna is a thoughtful, ad-free menstrual cycle tracker with adaptive predictions,
-        basal body temperature (BBT) shift detection, clinical PDF reports, and consent-first partner sync.
-      </p>
-      <div class="cta-row">
-        <a class="btn btn-primary" href="https://play.google.com/store/apps/details?id=com.aistudio.luna.qkvyzm" target="_blank" rel="noopener">
-          Get Luna on Google Play
-        </a>
-        <a class="btn btn-outline" href="/privacy/">Read Privacy Policy</a>
+      <div class="container hero-grid">
+        <div>
+          <span class="section-kicker">Android App &middot; 100% Ad-Free</span>
+          <h1>Know your cycle.<br /><span>Keep your data yours.</span></h1>
+          <p class="hero-copy">
+            Luna combines adaptive cycle forecasting, basal body temperature (BBT) shift detection,
+            clinical PDF reports, and consent-first partner sync—starting completely local on your device.
+          </p>
+          <div class="hero-actions">
+            <a class="btn btn-primary" href="https://play.google.com/store/apps/details?id=com.aistudio.luna.qkvyzm" target="_blank" rel="noopener">
+              Download on Google Play
+            </a>
+            <a class="btn btn-secondary" href="#estimator">Try Cycle Estimator</a>
+          </div>
+          <div class="trust-pills">
+            <span><i class="dot"></i> Guest Mode (No account needed)</span>
+            <span><i class="dot"></i> Salted SHA-256 PIN Shield</span>
+            <span><i class="dot"></i> Zero Ads or Data Brokers</span>
+          </div>
+        </div>
+
+        <!-- Interactive Live App Preview -->
+        <div>
+          <div class="phone-shell" aria-label="Interactive Luna app cycle ring preview">
+            <div class="phone-screen">
+              <div class="phone-top">
+                <div>
+                  <div class="phone-greeting" id="previewDate">Today &middot; Cycle Preview</div>
+                  <div class="phone-name">Hello, Diana</div>
+                </div>
+                <div class="phone-avatar">D</div>
+              </div>
+
+              <div class="ring-wrap">
+                <svg viewBox="0 0 220 220" width="220" height="220">
+                  <circle cx="110" cy="110" r="94" fill="none" stroke="#eee4ee" stroke-width="14"/>
+                  <circle id="ringArc" cx="110" cy="110" r="94" fill="none" stroke="#ff5277" stroke-width="14" stroke-linecap="round" stroke-dasharray="590" stroke-dashoffset="480"/>
+                </svg>
+                <div class="ring-center">
+                  <div class="ring-big" id="ringBig">Period</div>
+                  <div class="ring-sub" id="ringSub" style="color:#ff5277;">Day 2</div>
+                  <div class="ring-phase" id="ringPhase">Menstrual Phase</div>
+                  <span class="ring-pill" id="ringPill" style="background:rgba(255,82,119,0.12);color:#d9365b;">LOWER FERTILITY (MENSTRUAL)</span>
+                </div>
+              </div>
+
+              <div class="phase-tabs" role="tablist" aria-label="Cycle phases">
+                <button class="phase-tab active" data-phase="menstrual" type="button">Period</button>
+                <button class="phase-tab" data-phase="follicular" type="button">Follicular</button>
+                <button class="phase-tab" data-phase="ovulation" type="button">Ovulation</button>
+                <button class="phase-tab" data-phase="luteal" type="button">Luteal</button>
+              </div>
+
+              <div class="phone-tip">
+                <strong id="tipTitle">Menstrual Care &amp; Comfort</strong>
+                <span id="tipText">Log flow intensity, pain levels, and hydration. Luna adjusts your next cycle forecast automatically.</span>
+              </div>
+            </div>
+          </div>
+        </div>
       </div>
     </section>
 
-    <section class="grid">
-      <div class="card">
-        <h3>Adaptive Cycle &amp; BBT Engine</h3>
-        <p>Learns from your historical cycle lengths and detects biphasic BBT thermal shifts to refine ovulation and period forecasts.</p>
+    <!-- Features -->
+    <section id="features">
+      <div class="container">
+        <span class="section-kicker">Built for Real Life</span>
+        <h2 class="section-title">Everything you need. Nothing you don't.</h2>
+        <p class="section-sub">Designed around clarity, clinical usefulness, and strict personal boundaries—without paywalls or noisy social feeds.</p>
+
+        <div class="features-grid">
+          <article class="feature-card">
+            <div class="icon-box" style="background:rgba(194,91,138,0.12);color:#c25b8a;">&#9678;</div>
+            <h3>Adaptive Cycle &amp; BBT Engine</h3>
+            <p>Weights your recent completed cycles and detects 3-day biphasic basal body temperature shifts (&ge; 0.2&deg;C) to refine ovulation and next-period forecasts, including PCOS range support.</p>
+          </article>
+          <article class="feature-card">
+            <div class="icon-box" style="background:rgba(123,111,160,0.12);color:#7b6fa0;">&#128274;</div>
+            <h3>Local-First &amp; Hashed PIN Lock</h3>
+            <p>Use Luna completely offline in Guest Mode. Protect your logs with a 4-digit PIN stored as a salted SHA-256 hash, persisted brute-force lockout, and automatic background re-locking.</p>
+          </article>
+          <article class="feature-card">
+            <div class="icon-box" style="background:rgba(39,168,133,0.12);color:#27a885;">&#128196;</div>
+            <h3>On-Device Clinical PDF Reports</h3>
+            <p>Choose a 1&ndash;12 month window, toggle BBT statistics and symptom frequencies, and export a real, shareable PDF summary directly from your phone for gynecologist visits.</p>
+          </article>
+          <article class="feature-card">
+            <div class="icon-box" style="background:rgba(226,141,38,0.12);color:#e28d26;">&#129309;</div>
+            <h3>Consent-First Partner Sync</h3>
+            <p>Share a revocable <code>LUNA-XXXX</code> code so a trusted partner sees cycle phase guidance—while intimate logs are stripped server-side before they ever leave the cloud.</p>
+          </article>
+          <article class="feature-card">
+            <div class="icon-box" style="background:rgba(194,91,138,0.12);color:#c25b8a;">&#128202;</div>
+            <h3>Daily Vitality &amp; Wellness Index</h3>
+            <p>Track flow, symptoms, moods, pain intensity, cervical mucus, sleep hours, hydration, weight, and private notes—rolled into visual BBT curves and a 7-day Wellness Index.</p>
+          </article>
+          <article class="feature-card">
+            <div class="icon-box" style="background:rgba(123,111,160,0.12);color:#7b6fa0;">&#128230;</div>
+            <h3>Full JSON Data Portability</h3>
+            <p>No vendor lock-in. Export your entire profile, cycle history, and daily logs as clean JSON anytime, or import a backup onto a new device in seconds.</p>
+          </article>
+        </div>
       </div>
-      <div class="card">
-        <h3>Local-First &amp; Optional Cloud Sync</h3>
-        <p>Start in Guest Mode on your device with salted SHA-256 PIN protection, or opt in to secure cloud backup anytime.</p>
+    </section>
+
+    <!-- Interactive Cycle Estimator -->
+    <section id="estimator">
+      <div class="container">
+        <div class="estimator-box">
+          <div>
+            <span class="section-kicker">100% In-Browser Preview</span>
+            <h2 class="section-title">Estimate your next window</h2>
+            <p class="section-sub" style="margin-bottom:24px;">
+              Try Luna's baseline calendar calculation right here. Nothing is sent to any server—everything computes locally in your browser.
+            </p>
+            <div class="field-group">
+              <label for="lastPeriod">First day of your last period</label>
+              <input type="date" id="lastPeriod" />
+            </div>
+            <div class="field-group">
+              <label for="cycleLen">Average cycle length (days): <strong id="cycleLenOut">28</strong></label>
+              <input type="range" id="cycleLen" min="21" max="42" value="28" />
+            </div>
+            <div class="field-group">
+              <label for="periodLen">Average period duration (days): <strong id="periodLenOut">5</strong></label>
+              <input type="range" id="periodLen" min="2" max="10" value="5" />
+            </div>
+          </div>
+
+          <div>
+            <div class="est-results">
+              <div class="est-card">
+                <div class="est-label">Next Expected Period</div>
+                <div class="est-val" id="outNextPeriod">—</div>
+              </div>
+              <div class="est-card">
+                <div class="est-label">Estimated Ovulation</div>
+                <div class="est-val" id="outOvulation">—</div>
+              </div>
+              <div class="est-card">
+                <div class="est-label">Fertile Window</div>
+                <div class="est-val" id="outFertile">—</div>
+              </div>
+              <div class="est-card">
+                <div class="est-label">Cycle Day Today</div>
+                <div class="est-val" id="outCycleDay">—</div>
+              </div>
+            </div>
+            <p style="font-size:0.82rem;color:var(--ink-subtle);margin-top:16px;">
+              Informational estimate only (14-day standard luteal baseline). Download Luna on Android for multi-cycle weighted adaptation and BBT thermal-shift confirmation.
+            </p>
+          </div>
+        </div>
       </div>
-      <div class="card">
-        <h3>Clinical PDF Export</h3>
-        <p>Generate clean on-device PDF cycle, symptom, and BBT summaries tailored to your chosen month range for doctor visits.</p>
+    </section>
+
+    <!-- Privacy & Partner Consent Architecture -->
+    <section id="privacy">
+      <div class="container">
+        <span class="section-kicker">Architecture of Trust</span>
+        <h2 class="section-title">Privacy enforced in code, not just marketing.</h2>
+        <p class="section-sub">Your reproductive health data deserves real technical boundaries—both on your phone and when you opt in to cloud sync.</p>
+
+        <div class="split-grid">
+          <div class="privacy-panel">
+            <h3>What stays strictly yours</h3>
+            <p style="margin-top:8px;color:var(--ink-muted);">Even if you enable Partner Companion Sync, our Convex backend strips sensitive fields server-side before returning any partner data.</p>
+            <ul class="check-list">
+              <li><span class="tag-no">&#10005;</span> <span><strong>Private Journal Notes</strong> — never shared with companions</span></li>
+              <li><span class="tag-no">&#10005;</span> <span><strong>Sexual Activity &amp; Contraception Logs</strong> — strictly private</span></li>
+              <li><span class="tag-no">&#10005;</span> <span><strong>Cervical Mucus, BBT &amp; Weight</strong> — owner-only access</span></li>
+              <li><span class="tag-no">&#10005;</span> <span><strong>Medications &amp; Health Conditions</strong> — excluded from partner views</span></li>
+            </ul>
+          </div>
+
+          <div class="privacy-panel dark">
+            <h3>How Luna protects your account</h3>
+            <p style="margin-top:8px;">Powered by our dedicated Convex backend with server-side authorization on every request.</p>
+            <ul class="check-list">
+              <li><span class="tag-yes">&#10003;</span> <span><strong>Guest Mode First:</strong> Use Luna without creating an account or touching the cloud.</span></li>
+              <li><span class="tag-yes">&#10003;</span> <span><strong>PBKDF2-SHA256 Passwords:</strong> 100,000-iteration salted password hashing and 256-bit revocable bearer tokens.</span></li>
+              <li><span class="tag-yes">&#10003;</span> <span><strong>Share-Code Proof:</strong> Companions cannot connect without your active code, and you can unlink in one tap.</span></li>
+              <li><span class="tag-yes">&#10003;</span> <span><strong>Instant Erasure:</strong> Clear all data in Settings or request full deletion at <a href="/delete-account/" style="color:#ffb6d1;">/delete-account/</a>.</span></li>
+            </ul>
+          </div>
+        </div>
       </div>
-      <div class="card">
-        <h3>Consent-First Partner Sync</h3>
-        <p>Share cycle phase forecasts via a revocable code while intimate entries (notes, sexual activity, cervical mucus, weight) stay strictly private.</p>
+    </section>
+
+    <!-- FAQ -->
+    <section id="faq">
+      <div class="container">
+        <span class="section-kicker">Questions</span>
+        <h2 class="section-title">Frequently asked questions</h2>
+        <div class="faq-list">
+          <details open>
+            <summary>Do I have to create an account to use Luna?</summary>
+            <p>No. You can tap <strong>Continue as Guest (Local Only)</strong> during onboarding to keep all your cycle logs, predictions, and reports strictly on your device.</p>
+          </details>
+          <details>
+            <summary>Is Luna free to use?</summary>
+            <p>Yes. Luna has no ads and no paywalls for core features—including adaptive cycle predictions, BBT tracking, clinical PDF export, JSON backup, and Partner Sync.</p>
+          </details>
+          <details>
+            <summary>Can I use Luna as birth control or for medical diagnosis?</summary>
+            <p>No. Luna provides informational cycle estimates only and must not be used as a form of contraception or a substitute for professional medical advice.</p>
+          </details>
+          <details>
+            <summary>How do I delete my data or account?</summary>
+            <p>Go to <strong>Settings &rarr; Reset Tracking Data &rarr; Clear All Cycle Data</strong> in the app, or visit our <a href="/delete-account/">Account &amp; Data Deletion</a> page for full cloud account removal instructions.</p>
+          </details>
+        </div>
       </div>
     </section>
   </main>
 
-  <footer>
-    <div>
-      <a href="/privacy/">Privacy Policy</a>
-      <a href="/terms/">Terms of Service</a>
-      <a href="/delete-account/">Account &amp; Data Deletion</a>
-      <a href="mailto:support@lunaapplication.com">support@lunaapplication.com</a>
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div>
+          <a class="brand" href="/" style="margin-bottom:10px;">
+            <span class="brand-mark" aria-hidden="true">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none"><path d="M15.5 4.5a8.5 8.5 0 1 0 5.4 15.1A7.4 7.4 0 0 1 15.5 4.5Z" fill="#fff"/></svg>
+            </span>
+            Luna
+          </a>
+          <p style="font-size:0.9rem;color:var(--ink-muted);max-width:300px;margin-top:8px;">
+            Privacy-first menstrual cycle, BBT, and wellness tracking for Android.
+          </p>
+        </div>
+        <div class="footer-col">
+          <h4>Product</h4>
+          <a href="#features">Features</a>
+          <a href="#estimator">Cycle Estimator</a>
+          <a href="https://play.google.com/store/apps/details?id=com.aistudio.luna.qkvyzm" target="_blank" rel="noopener">Google Play</a>
+        </div>
+        <div class="footer-col">
+          <h4>Legal</h4>
+          <a href="/privacy/">Privacy Policy</a>
+          <a href="/terms/">Terms of Service</a>
+          <a href="/delete-account/">Account Deletion</a>
+        </div>
+        <div class="footer-col">
+          <h4>Support</h4>
+          <a href="/support/">Help Center</a>
+          <a href="mailto:githukueliud@gmail.com">githukueliud@gmail.com</a>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <span>&copy; 2026 Luna (lunaapplication.com). All rights reserved.</span>
+        <span>Informational cycle tracking only &mdash; not a medical device or contraception.</span>
+      </div>
     </div>
-    <p class="disclaimer">
-      &copy; 2026 Luna (lunaapplication.com). Luna provides informational cycle tracking only and is not a medical device, diagnostic tool, or form of contraception.
-    </p>
   </footer>
+
+  <script>
+    // Interactive Hero Phase Preview
+    const phases = {
+      menstrual: {
+        big: "Period", sub: "Day 2", phase: "Menstrual Phase",
+        pill: "LOWER FERTILITY (MENSTRUAL)", pillBg: "rgba(255,82,119,0.12)", pillColor: "#d9365b",
+        color: "#ff5277", offset: 485,
+        tipTitle: "Menstrual Care & Comfort",
+        tipText: "Log flow intensity, pain levels, and hydration. Luna adjusts your next cycle forecast automatically."
+      },
+      follicular: {
+        big: "18 Days", sub: "to Period", phase: "Day 10 · Follicular Phase",
+        pill: "LOWER FERTILITY WINDOW", pillBg: "rgba(39,168,133,0.12)", pillColor: "#1d8a6d",
+        color: "#27a885", offset: 380,
+        tipTitle: "Rising Energy & Clarity",
+        tipText: "Estrogen rises through your follicular window. Keep logging morning BBT to establish your pre-ovulation baseline."
+      },
+      ovulation: {
+        big: "14 Days", sub: "to Period", phase: "Day 14 · Fertile Window Peak",
+        pill: "PEAK FERTILITY (OVULATION)", pillBg: "rgba(123,111,160,0.14)", pillColor: "#635494",
+        color: "#7b6fa0", offset: 295,
+        tipTitle: "Peak Ovulatory Window",
+        tipText: "Luna detects 3 consecutive days of ≥ 0.2°C BBT thermal shift to confirm ovulation and refine your cycle dates."
+      },
+      luteal: {
+        big: "6 Days", sub: "to Period", phase: "Day 22 · Luteal Phase",
+        pill: "LOWER FERTILITY WINDOW", pillBg: "rgba(226,141,38,0.14)", pillColor: "#b86b11",
+        color: "#e28d26", offset: 140,
+        tipTitle: "Restorative Luteal Phase",
+        tipText: "Prioritize sleep recovery and hydration. Export a clean clinical PDF summary anytime from Settings."
+      }
+    };
+    document.querySelectorAll(".phase-tab").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        document.querySelectorAll(".phase-tab").forEach((b) => b.classList.remove("active"));
+        btn.classList.add("active");
+        const p = phases[btn.dataset.phase];
+        document.getElementById("ringBig").textContent = p.big;
+        const sub = document.getElementById("ringSub");
+        sub.textContent = p.sub;
+        sub.style.color = p.color;
+        document.getElementById("ringPhase").textContent = p.phase;
+        const pill = document.getElementById("ringPill");
+        pill.textContent = p.pill;
+        pill.style.background = p.pillBg;
+        pill.style.color = p.pillColor;
+        const arc = document.getElementById("ringArc");
+        arc.setAttribute("stroke", p.color);
+        arc.setAttribute("stroke-dashoffset", String(p.offset));
+        document.getElementById("tipTitle").textContent = p.tipTitle;
+        document.getElementById("tipText").textContent = p.tipText;
+      });
+    });
+
+    // Interactive In-Browser Cycle Estimator
+    const lastPeriodEl = document.getElementById("lastPeriod");
+    const cycleLenEl = document.getElementById("cycleLen");
+    const periodLenEl = document.getElementById("periodLen");
+    const today = new Date();
+    const defaultStart = new Date(today.getTime() - 10 * 86400000);
+    lastPeriodEl.value = defaultStart.toISOString().slice(0, 10);
+
+    function fmt(d) {
+      return d.toLocaleDateString(undefined, { month: "short", day: "numeric", year: "numeric" });
+    }
+    function fmtShort(d) {
+      return d.toLocaleDateString(undefined, { month: "short", day: "numeric" });
+    }
+    function updateEstimator() {
+      const cLen = parseInt(cycleLenEl.value, 10);
+      const pLen = parseInt(periodLenEl.value, 10);
+      document.getElementById("cycleLenOut").textContent = cLen;
+      document.getElementById("periodLenOut").textContent = pLen;
+      const parts = lastPeriodEl.value.split("-").map(Number);
+      if (parts.length !== 3) return;
+      const start = new Date(parts[0], parts[1] - 1, parts[2]);
+      const nextPeriod = new Date(start.getTime() + cLen * 86400000);
+      const ovulation = new Date(nextPeriod.getTime() - 14 * 86400000);
+      const fertStart = new Date(ovulation.getTime() - 5 * 86400000);
+      const fertEnd = new Date(ovulation.getTime() + 1 * 86400000);
+      const todayMid = new Date(today.getFullYear(), today.getMonth(), today.getDate());
+      const diffDays = Math.floor((todayMid - start) / 86400000) + 1;
+
+      document.getElementById("outNextPeriod").textContent = fmt(nextPeriod);
+      document.getElementById("outOvulation").textContent = fmt(ovulation);
+      document.getElementById("outFertile").textContent = fmtShort(fertStart) + " – " + fmtShort(fertEnd);
+      document.getElementById("outCycleDay").textContent = diffDays > 0 ? "Day " + diffDays : "Upcoming";
+    }
+    [lastPeriodEl, cycleLenEl, periodLenEl].forEach((el) => el.addEventListener("input", updateEstimator));
+    updateEstimator();
+  </script>
 </body>
 </html>

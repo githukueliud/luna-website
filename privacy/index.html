@@ -3,42 +3,71 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Privacy Policy — Luna</title>
+  <title>Privacy Policy — Luna (lunaapplication.com)</title>
   <link rel="canonical" href="https://lunaapplication.com/privacy/" />
-  <style>
-    body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; background: #fff9fb; color: #1f1a24; line-height: 1.7; margin: 0; }
-    main { max-width: 780px; margin: 40px auto; background: #fff; border: 1px solid #efe3ea; border-radius: 20px; padding: 36px 28px; }
-    h1 { color: #c25b8a; margin-top: 0; }
-    h2 { color: #7b6fa0; margin-top: 28px; font-size: 1.2rem; }
-    a { color: #9e3f6b; }
-    .meta { color: #6e627a; font-size: 0.9rem; margin-bottom: 24px; }
-  </style>
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/styles.css" />
 </head>
-<body>
+<body class="backdrop">
+  <header class="site-header">
+    <div class="header-inner">
+      <a class="brand" href="/">
+        <span class="brand-mark" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24" fill="none"><path d="M15.5 4.5a8.5 8.5 0 1 0 5.4 15.1A7.4 7.4 0 0 1 15.5 4.5Z" fill="#fff"/></svg></span>
+        Luna
+      </a>
+      <nav class="nav-links">
+        <a href="/">Home</a>
+        <a href="/terms/">Terms</a>
+        <a href="/delete-account/">Data Deletion</a>
+        <a href="/support/">Support</a>
+      </nav>
+    </div>
+  </header>
+
   <main>
-    <p><a href="/">&larr; Back to Luna</a></p>
-    <h1>Privacy Policy</h1>
-    <p class="meta">Effective Date: December 24, 2026 &middot; Domain: lunaapplication.com</p>
+    <article class="legal-card">
+      <span class="section-kicker">Legal &amp; Privacy</span>
+      <h1>Privacy Policy</h1>
+      <p class="legal-meta">Effective Date: December 24, 2026 &middot; App: Luna (<code>com.aistudio.luna.qkvyzm</code>) &middot; Website: lunaapplication.com</p>
 
-    <p>Luna ("we", "our", or "us") respects your privacy and is committed to protecting your personal and reproductive health information. This Privacy Policy explains what data Luna collects, how it is stored, and how you stay in full control.</p>
+      <p>Luna ("we", "our", or "us") is committed to protecting your privacy and reproductive health information. This Privacy Policy describes how Luna collects, stores, uses, and protects your data when you use the Luna Android app and <strong>lunaapplication.com</strong>.</p>
 
-    <h2>1. Local-First Guest Mode</h2>
-    <p>You may use Luna in <strong>Guest Mode (Local Only)</strong> without creating an account. In Guest Mode, your cycle dates, symptoms, moods, basal body temperature, hydration, sleep, and journal notes remain on your device. If you enable the optional 4-digit PIN lock, your PIN is stored as a salted SHA-256 hash—never in plaintext.</p>
+      <h2>1. Local-First Guest Mode (No Account Required)</h2>
+      <p>You can use Luna entirely in <strong>Guest Mode (Local Only)</strong> without creating an account. In Guest Mode, your cycle dates, symptoms, moods, basal body temperature (BBT), sleep, hydration, weight, and private notes remain on your device. If you enable the optional 4-digit PIN shield, your PIN is stored locally as a salted SHA-256 hash—never in plaintext.</p>
 
-    <h2>2. Optional Account &amp; Cloud Sync</h2>
-    <p>If you choose to sign in with Google or email/password for cross-device backup or Partner Sync, your account and synced cycle records are transmitted over HTTPS and stored on our Convex cloud backend. Passwords are hashed server-side using PBKDF2-SHA256 with unique random salts.</p>
+      <h2>2. Optional Account &amp; Cloud Sync (Convex)</h2>
+      <p>If you choose to sign in with Google or email/password for cross-device backup or Partner Companion Sync, we collect and store:</p>
+      <ul>
+        <li><strong>Account identifiers:</strong> Your email address, display name, and authentication identifier.</li>
+        <li><strong>Health &amp; cycle entries you choose to log:</strong> Period start/end dates, flow intensity, symptoms, moods, pain levels, cervical mucus, BBT, sleep metrics, hydration, weight, sexual activity descriptors, and personal notes.</li>
+      </ul>
+      <p>All cloud traffic is encrypted in transit over HTTPS/TLS and stored on our Convex cloud backend. Email passwords are hashed server-side with PBKDF2-SHA256 (100,000 iterations and unique random salts). Session tokens are stored hashed and revoked immediately on sign-out.</p>
 
-    <h2>3. Partner Companion Sync &amp; Consent</h2>
-    <p>Partner Sync is strictly opt-in and requires a unique share code generated on your device. You may revoke partner access at any time from Settings. When a partner views synced data, intimate fields—including sexual activity, cervical mucus, weight, basal body temperature, medications, and private journal notes—are stripped server-side and never shared.</p>
+      <h2>3. Partner Companion Sync &amp; Body-Safe Consent</h2>
+      <p>Partner Companion Sync is strictly opt-in and requires a revocable share code (<code>LUNA-XXXX</code>) generated by you. You may disconnect a partner at any time from Settings. When a connected partner views synced metrics, our server strips intimate fields—including private journal notes, sexual activity, cervical mucus, BBT, weight, medications, and health conditions—before data is returned.</p>
 
-    <h2>4. No Ads &amp; No Data Selling</h2>
-    <p>We do not sell, rent, or share your health data with advertisers or data brokers. We use minimal crash diagnostics (Firebase Crashlytics) solely to fix application crashes and improve stability; crash reports do not include your menstrual logs or journal entries.</p>
+      <h2>4. Crash Diagnostics &amp; Zero Advertising</h2>
+      <p>Luna contains <strong>no advertisements</strong> and we <strong>never sell or share</strong> your health data with data brokers or third-party marketers. We use Firebase Crashlytics solely to capture anonymized technical crash stack traces to fix bugs and improve stability; crash diagnostics do not contain your menstrual logs or journal text.</p>
 
-    <h2>5. Data Export &amp; Deletion</h2>
-    <p>You can export your complete data as JSON or generate a local clinical PDF summary anytime in the app. You can permanently erase your tracking data or delete your account by following the steps on our <a href="/delete-account/">Account &amp; Data Deletion</a> page or by emailing <a href="mailto:support@lunaapplication.com">support@lunaapplication.com</a>.</p>
+      <h2>5. Data Export, Portability &amp; Deletion</h2>
+      <p>You can export all your records as JSON or generate a local clinical PDF summary anytime in the app. You may delete all tracking records in-app or request complete cloud account deletion on our <a href="/delete-account/">Account &amp; Data Deletion</a> page.</p>
 
-    <h2>6. Contact Us</h2>
-    <p>Questions about this Privacy Policy? Email <a href="mailto:support@lunaapplication.com">support@lunaapplication.com</a>.</p>
+      <h2>6. Children's Privacy</h2>
+      <p>Luna is not directed to children under 13 (or the minimum digital consent age in your jurisdiction). If you believe a child has provided personal data without consent, please contact us so we can delete it promptly.</p>
+
+      <h2>7. Contact Us</h2>
+      <p>For any privacy questions or data requests, contact Eliud Githuku at <a href="mailto:githukueliud@gmail.com">githukueliud@gmail.com</a>.</p>
+    </article>
   </main>
+
+  <footer class="site-footer">
+    <div class="container footer-bottom" style="border-top:none;padding-top:0;">
+      <span>&copy; 2026 Luna (lunaapplication.com)</span>
+      <span><a href="/">Home</a> &middot; <a href="/terms/">Terms</a> &middot; <a href="/delete-account/">Data Deletion</a> &middot; <a href="/support/">Support</a></span>
+    </div>
+  </footer>
 </body>
 </html>
