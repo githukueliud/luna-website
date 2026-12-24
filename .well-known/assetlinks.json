@@ -3,8 +3,10 @@
     "relation": ["delegate_permission/common.handle_all_urls"],
     "target": {
       "namespace": "android_app",
-      "package_name": "com.aistudio.luna.qkvyzm",
-      "sha256_cert_fingerprints": []
+      "package_name": "com.lunaapplication.luna",
+      "sha256_cert_fingerprints": [
+        "D3:E7:C1:E1:87:4A:70:51:38:54:0B:A2:A8:BF:A7:80:B0:D7:94:73:26:66:CF:6F:69:86:79:15:5D:1F:BB:41"
+      ]
     }
   }
 ]
